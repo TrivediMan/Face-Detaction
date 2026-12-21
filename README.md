@@ -1,137 +1,319 @@
-<p align="center"><img src="readme_assets/banner.svg" alt="Face and Object Detection" width="100%"></p>
+<div align="center">
 
-<p align="center">
-<img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white">
-<img src="https://img.shields.io/badge/OpenCV-5.0-5C3EE8?logo=opencv&logoColor=white">
-<img src="https://img.shields.io/badge/YOLOv8-nano-111F68">
-<img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white">
+<!-- Animated typing header -->
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00D9FF&center=true&vCenter=true&width=850&lines=FACE+%26+OBJECT+DETECTION;Powered+by+OpenCV+%7C+YuNet+%7C+YOLOv8;Real-Time+Computer+Vision+Project;Created+by+Man+Trivedi" alt="Typing SVG" />
+</a>
+
+<br/>
+
+<h3>Intelligent Computer Vision • Real-Time Detection • Image Processing</h3>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
+  <img src="https://img.shields.io/badge/YOLOv8-Object%20Detection-00FFFF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Research%20%26%20Learning-success?style=for-the-badge" />
 </p>
 
-A computer vision notebook that starts with **classical image processing** and ends with a **live pipeline** that finds faces with **YuNet** and everyday objects with **YOLOv8n**.
-
-<p align="center">
-<img src="readme_assets/webcam_demo.gif" alt="YOLOv8n detecting a person on a webcam" width="480"><br>
-<sub>YOLOv8n running on a live webcam</sub>
+<p>
+  <a href="https://github.com/TrivediMan/Face-Detaction">Repository</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-installation--setup">Installation</a> •
+  <a href="#-author">Author</a>
 </p>
 
-## 📚 Contents
-[Pipeline](#-pipeline) · [What's inside](#-whats-inside) · [Results](#-results) · [Performance](#-performance) · [Quick start](#-quick-start) · [Structure](#-project-structure) · [Limits](#-limitations-and-next-steps)
+</div>
 
-<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+---
 
-## 🔀 Pipeline
-<p align="center"><img src="readme_assets/pipeline.svg" alt="Frame goes through optional opening, then YuNet and YOLOv8n, then is annotated" width="85%"></p>
+## 👨‍💻 About the Project
 
-Each frame is read by both models. **Green** boxes are faces (YuNet) and **red** boxes are objects (YOLOv8n). Opening can be switched on to remove small bright noise first; it is off in the live loop.
+**Face & Object Detection** is a computer vision project developed by **Man Trivedi**. It explores image-processing fundamentals and combines two pretrained detection approaches:
 
-<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+- **YuNet** for face detection, including face bounding boxes and facial landmarks.
+- **YOLOv8n** for general-purpose object detection.
 
-## 🧠 What's inside
+The project also experiments with real-time webcam detection, face anonymization, image enhancement, morphology, histogram analysis, and performance benchmarking.
 
-<p align="center"><img src="readme_assets/roadmap.svg" alt="Five parts: morphology, bitwise and histograms, YuNet, YOLOv8n, live pipeline" width="100%"></p>
+The implementation and experiments are organized in a Jupyter Notebook.
 
-| Part | Topic | What you learn |
-|:---:|---|---|
-| 1 | Images and morphology | Grayscale, binary, erosion, dilation, opening, closing, kernel shape and size |
-| 2 | Bitwise ops and histograms | ROI masking, badge compositing, brightness and contrast |
-| 3 | YuNet face detection | Boxes, 5 landmarks, score thresholds, face blurring |
-| 4 | YOLOv8n object detection | 80 COCO classes, confidence and IoU tuning, class counts |
-| 5 | Integrated pipeline | Both models together, FPS benchmark, comparison table |
+## ✨ Features
 
-<details>
-<summary><b>🔍 Morphology in plain words</b></summary>
+| Feature | Description |
+|---|---|
+| 🧑 Face Detection | Detects faces in images using OpenCV YuNet. |
+| 📦 Object Detection | Detects common objects using pretrained YOLOv8n. |
+| 🎥 Live Webcam | Runs face, object, and combined detection on webcam frames. |
+| 🔒 Face Anonymization | Applies Gaussian blur to detected face regions. |
+| 🖼️ Image Processing | Demonstrates grayscale, binary thresholding, and image transformations. |
+| 🧹 Morphological Operations | Explores erosion, dilation, opening, and closing. |
+| 🎨 Bitwise Operations | Demonstrates AND, OR, XOR, and NOT operations and ROI compositing. |
+| 📊 Histogram Analysis | Studies grayscale and BGR histograms, brightness, and contrast. |
+| ⚙️ Threshold Experiments | Compares detection confidence thresholds and YOLO confidence/IoU settings. |
+| 🚀 FPS Benchmarking | Measures and compares YuNet, YOLOv8n, and combined pipeline throughput. |
 
-| Operation | What it does | Use it to |
-|---|---|---|
-| Erosion | Shrinks bright areas | Remove specks |
-| Dilation | Grows bright areas | Bridge small gaps |
-| Opening | Erosion, then dilation | Remove bright noise, keeping size |
-| Closing | Dilation, then erosion | Fill small holes |
-</details>
+## 🧠 Technologies Used
 
-<details>
-<summary><b>🎚️ Brightness and contrast</b></summary>
+<p>
+  <img src="https://skillicons.dev/icons?i=python,opencv" alt="Python and OpenCV" />
+</p>
 
-`new_pixel = α × pixel + β`, clipped to 0–255. **α** controls contrast and **β** controls brightness.
-</details>
+- **Python** — project programming language.
+- **OpenCV** — image processing, webcam capture, YuNet inference, drawing, and face blurring.
+- **YuNet** — lightweight face detector available through `cv2.FaceDetectorYN`.
+- **Ultralytics YOLOv8n** — pretrained object detection model.
+- **NumPy** — image arrays and numerical operations.
+- **Matplotlib** — visualizations and experiment plots.
+- **Pandas** — comparison tables and result organization.
+- **Jupyter Notebook** — experiment and demonstration environment.
 
-<details>
-<summary><b>🙂 Why YuNet?</b></summary>
+## 🔍 How It Works
 
-It is a small CNN, built into OpenCV as `cv2.FaceDetectorYN`, that returns boxes, confidence scores and five landmarks in one pass. A lower `score_threshold` catches more faces but allows more false alarms.
-</details>
+### 1. Image preprocessing
 
-<details>
-<summary><b>📦 Why YOLO?</b></summary>
+The notebook explores fundamental image-processing techniques:
 
-It predicts all boxes and classes in one pass, then uses Non-Maximum Suppression (NMS) to drop duplicates. The nano model trades some accuracy for speed.
-</details>
+- Convert images from color to grayscale.
+- Apply binary thresholding.
+- Change brightness and contrast using alpha and beta.
+- Inspect image histograms.
+- Apply morphological operations to binary images.
 
-<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+### 2. YuNet face detection
 
-## 🖼️ Results
+YuNet detects faces and returns face bounding-box coordinates, confidence scores, and five facial landmarks.
 
-### Face detection
-![YuNet results](Asssets/plots/face_detection_comparison.png)
+The notebook uses `cv2.FaceDetectorYN` to perform detection and draws the results on images and webcam frames.
 
-The group photo gives 5 detections at thresholds 0.5, 0.7 and 0.9. The side-face image gives 2 detections for one person, one of them a false positive on the ear.
+### 3. YOLOv8 object detection
 
-### Object detection
-![YOLOv8n results](Asssets/plots/yolo_detections.png)
+The pretrained `yolov8n.pt` model identifies objects in images and video frames. YOLO predictions are visualized with bounding boxes, class labels, and confidence scores.
 
-<details>
-<summary><b>🧪 Morphology and histogram plots</b></summary>
+### 4. Combined detection pipeline
 
-![Morphology](Asssets/plots/morphology_grid.png)
-![Kernel grid](Asssets/plots/morphology_kernel_grid.png)
-![Histograms](Asssets/plots/histogram_comparison.png)
-</details>
+The integrated pipeline runs both detectors on the same frame:
 
-<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+- **Green bounding boxes:** YuNet face detections.
+- **Red bounding boxes:** YOLO object detections.
 
-## ⚡ Performance
+This makes it possible to examine face and general object detection together.
 
-100-frame benchmark from the saved notebook run:
+### 5. Performance evaluation
 
-| Setup | FPS |
-|---|---:|
-| YuNet only | 12.05 |
-| YOLOv8n only | 5.29 |
-| Both together | 2.70 |
+The notebook benchmarks the detectors over 100 frames and compares their measured FPS. Actual results depend on hardware, input resolution, and runtime configuration.
 
-<p align="center"><img src="readme_assets/fps.svg" alt="YuNet 12.05 FPS, YOLOv8n 5.29 FPS, both 2.70 FPS" width="100%"></p>
+## 🏗️ Project Workflow
 
-FPS depends on hardware, resolution and system load. Separate live webcam loops measured 18.1 (YuNet) and 7.1 (YOLOv8n).
-
-<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
-
-## 🚀 Quick start
-
-```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
-python -m venv .venv
-.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt jupyter
-jupyter notebook "Notebook/Face Detataction.ipynb"
+```mermaid
+flowchart TD
+    A[Input Image / Webcam] --> B[Image Preprocessing]
+    B --> C[YuNet Face Detection]
+    B --> D[YOLOv8n Object Detection]
+    C --> E[Face Bounding Boxes and Landmarks]
+    D --> F[Object Boxes and Class Labels]
+    E --> G[Combined Detection Output]
+    F --> G
+    G --> H[Display / FPS Evaluation]
+    G --> I[Optional Face Anonymization]
 ```
 
-Run the cells in order. Webcam cells open a window; press **`q`** to close it.
-
-## 🗂️ Project structure
+## 📂 Project Structure
 
 ```text
-├── Asssets/plots/     # saved charts, detections, webcam video
-├── Data/              # test images
-├── Model/             # YuNet ONNX model
-├── Notebook/          # notebook and YOLOv8n weights
-├── readme_assets/     # animations used on this page
+Face-Detaction/
+│
+├── Asssets/
+│   └── plots/
+│       ├── face_detection_comparison.png
+│       ├── fps_comparison.png
+│       ├── histogram_comparison.png
+│       ├── morphology_grid.png
+│       ├── morphology_kernel_grid.png
+│       ├── results_table.png
+│       ├── yolo_detections.png
+│       └── yolo_webcam.mp4
+│
+├── Data/
+│   ├── baboon.jpg
+│   ├── Bottle.png
+│   ├── Dog.jpg
+│   ├── fruits.jpg
+│   ├── group.png
+│   ├── lena.jpg
+│   ├── messi5.jpg
+│   ├── objects.jpg
+│   ├── room.jpg
+│   ├── side_face.png
+│   └── ...
+│
+├── Model/
+│   └── face_detection_yunet_2023mar.onnx
+│
+├── Notebook/
+│   ├── Face Detataction.ipynb
+│   └── yolov8n.pt
+│
 └── requirements.txt
 ```
 
-## 🚧 Limitations and next steps
+> **Note:** The folder is named `Asssets` in the supplied project. Keep this spelling in GitHub image paths unless you rename the folder.
 
-- Running both models on every frame is slow on this setup. Try skipping frames, a smaller input size or a GPU.
-- Opening did not change the counts in the noisy-image test (5 faces and 5 objects either way).
-- Detection counts are not accuracy. A labelled test set is needed for precision and recall.
-- Next: try `yolov8s`, add tracking and export annotated video from the combined pipeline.
+## 🖥️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/TrivediMan/Face-Detaction.git
+cd Face-Detaction
+```
+
+### 2. Create a virtual environment (recommended)
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Open the notebook
+
+```bash
+jupyter notebook
+```
+
+Open:
+
+```text
+Notebook/Face Detataction.ipynb
+```
+
+Run the notebook cells in order. The notebook uses relative paths for image assets and model files, so check the working directory and configured paths if a file is not found.
+
+### 5. Webcam access
+
+For live detection:
+
+- Connect a webcam.
+- Allow camera access to Python/Jupyter.
+- Run the relevant webcam cell.
+- Press **Q** in the OpenCV display window to exit the webcam loop.
+
+> The webcam cells require access to a local camera and may not work in hosted notebook environments without camera support.
+
+## 📸 Project Results
+
+The following visualizations are included in the repository.
+
+### Face Detection Comparison
+
+![YuNet Face Detection Comparison](Asssets/plots/face_detection_comparison.png)
+
+### YOLOv8 Object Detection
+
+![YOLOv8 Object Detection](Asssets/plots/yolo_detections.png)
+
+### FPS Benchmark
+
+![FPS Comparison](Asssets/plots/fps_comparison.png)
+
+### Morphological Operations
+
+![Morphological Operations](Asssets/plots/morphology_grid.png)
+
+### Histogram Analysis
+
+![Histogram Comparison](Asssets/plots/histogram_comparison.png)
+
+### YOLO Webcam Demonstration
+
+[▶ View the YOLO webcam demonstration](Asssets/plots/yolo_webcam.mp4)
+
+## 📚 Important Concepts Explained
+
+| Concept | Simple explanation |
+|---|---|
+| Grayscale | Converts a color image into intensity values. |
+| Thresholding | Separates pixels based on a selected intensity threshold. |
+| Erosion | Shrinks bright foreground regions. |
+| Dilation | Expands bright foreground regions. |
+| Opening | Erosion followed by dilation; helps remove small bright noise. |
+| Closing | Dilation followed by erosion; helps fill small gaps. |
+| Histogram | Shows the distribution of pixel intensity values. |
+| YuNet | Lightweight face-detection model. |
+| YOLO | Object detector that predicts boxes and classes in a single model pass. |
+| Confidence Threshold | Controls the minimum prediction confidence accepted. |
+| IoU / NMS | Helps filter overlapping object predictions. |
+| FPS | Frames processed per second. |
+
+## 🎯 Learning Outcomes
+
+Through this project, I explored:
+
+- Practical computer vision with OpenCV.
+- Image enhancement and preprocessing.
+- Face detection using YuNet.
+- Object detection using YOLOv8n.
+- Real-time webcam processing.
+- Facial landmark visualization and face anonymization.
+- Detection threshold tuning.
+- Performance comparison using FPS.
+- Combining multiple detection models in one pipeline.
+
+## 🚀 Future Improvements
+
+- Build a Streamlit interface for image and webcam detection.
+- Add face recognition with an appropriate consent-based workflow.
+- Add object tracking across video frames.
+- Improve detection under low-light and occlusion conditions.
+- Export detection results and performance reports.
+- Add configurable model and confidence settings.
+
+## 👨‍💻 Author
+
+<div align="center">
+
+### **Man Trivedi**
+
+Computer Vision & Data Analytics Enthusiast
+
+📍 Surat, Gujarat, India
+
+<a href="https://github.com/TrivediMan">
+  <img src="https://img.shields.io/badge/GitHub-TrivediMan-181717?style=for-the-badge&logo=github" />
+</a>
+
+</div>
+
+---
+
+<div align="center">
+
+### ⭐ If you find this project useful, consider giving it a star!
+
+**Built with Python, OpenCV, YuNet & YOLOv8**
+
+© 2026 Man Trivedi. All Rights Reserved.
+
+</div>
+'''
+path="/mnt/data/README.md"
+with open(path,"w",encoding="utf-8") as f:
+    f.write(readme)
+print(path, len(readme))
