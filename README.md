@@ -17,12 +17,18 @@ A computer vision notebook that starts with **classical image processing** and e
 ## 📚 Contents
 [Pipeline](#-pipeline) · [What's inside](#-whats-inside) · [Results](#-results) · [Performance](#-performance) · [Quick start](#-quick-start) · [Structure](#-project-structure) · [Limits](#-limitations-and-next-steps)
 
+<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+
 ## 🔀 Pipeline
 <p align="center"><img src="readme_assets/pipeline.svg" alt="Frame goes through optional opening, then YuNet and YOLOv8n, then is annotated" width="85%"></p>
 
 Each frame is read by both models. **Green** boxes are faces (YuNet) and **red** boxes are objects (YOLOv8n). Opening can be switched on to remove small bright noise first; it is off in the live loop.
 
+<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+
 ## 🧠 What's inside
+
+<p align="center"><img src="readme_assets/roadmap.svg" alt="Five parts: morphology, bitwise and histograms, YuNet, YOLOv8n, live pipeline" width="100%"></p>
 
 | Part | Topic | What you learn |
 |:---:|---|---|
@@ -61,6 +67,8 @@ It is a small CNN, built into OpenCV as `cv2.FaceDetectorYN`, that returns boxes
 It predicts all boxes and classes in one pass, then uses Non-Maximum Suppression (NMS) to drop duplicates. The nano model trades some accuracy for speed.
 </details>
 
+<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+
 ## 🖼️ Results
 
 ### Face detection
@@ -79,6 +87,8 @@ The group photo gives 5 detections at thresholds 0.5, 0.7 and 0.9. The side-face
 ![Histograms](Asssets/plots/histogram_comparison.png)
 </details>
 
+<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
+
 ## ⚡ Performance
 
 100-frame benchmark from the saved notebook run:
@@ -89,9 +99,11 @@ The group photo gives 5 detections at thresholds 0.5, 0.7 and 0.9. The side-face
 | YOLOv8n only | 5.29 |
 | Both together | 2.70 |
 
-![FPS chart](Asssets/plots/fps_comparison.png)
+<p align="center"><img src="readme_assets/fps.svg" alt="YuNet 12.05 FPS, YOLOv8n 5.29 FPS, both 2.70 FPS" width="100%"></p>
 
 FPS depends on hardware, resolution and system load. Separate live webcam loops measured 18.1 (YuNet) and 7.1 (YOLOv8n).
+
+<p align="center"><img src="readme_assets/divider.svg" alt="" width="100%"></p>
 
 ## 🚀 Quick start
 
