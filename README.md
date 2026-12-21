@@ -18,7 +18,7 @@ A computer vision notebook that starts with **classical image processing** and e
 [Pipeline](#-pipeline) · [What's inside](#-whats-inside) · [Results](#-results) · [Performance](#-performance) · [Quick start](#-quick-start) · [Structure](#-project-structure) · [Limits](#-limitations-and-next-steps)
 
 ## 🔀 Pipeline
-<p align="center"><img src="readme_assets/pipeline.svg" alt="Frame goes through optional opening, then YuNet and YOLOv8n, then is annotated" width="100%"></p>
+<p align="center"><img src="readme_assets/pipeline.svg" alt="Frame goes through optional opening, then YuNet and YOLOv8n, then is annotated" width="85%"></p>
 
 Each frame is read by both models. **Green** boxes are faces (YuNet) and **red** boxes are objects (YOLOv8n). Opening can be switched on to remove small bright noise first; it is off in the live loop.
 
